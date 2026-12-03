@@ -586,17 +586,18 @@
 }
 
 .post-header-content .blog-series-name {
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-size: 3rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em;
     margin: 0 0 var(--space-xs);
     color: white !important;
     text-transform: none;
+    line-height: 1.15;
 }
 
 .post-header-content .blog-series-part {
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
     margin: 0 0 var(--space-lg);
     color: rgba(255, 255, 255, 0.9) !important;
 }
