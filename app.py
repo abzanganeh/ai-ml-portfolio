@@ -36,9 +36,11 @@ db.init_app(app)
 app.register_blueprint(api_bp)
 
 class BlogPost:
-    def __init__(self, id, title, excerpt, category, tags, author="Alireza Barzin Zanganeh", published=True, featured=False, created_at=None, read_time=5, content=None, content_file=None, image_url=None, slug=None):
+    def __init__(self, id, title, excerpt, category, tags, author="Alireza Barzin Zanganeh", published=True, featured=False, created_at=None, read_time=5, content=None, content_file=None, image_url=None, slug=None, series_title=None, series_part=None):
         self.id = id
         self.title = title
+        self.series_title = series_title
+        self.series_part = series_part
         self.content = content
         self.excerpt = excerpt
         self.category = category

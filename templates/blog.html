@@ -55,6 +55,9 @@
                         </span>
                     </div>
                     
+                    {% if post.series_title %}
+                    <p class="blog-card-series">{{ post.series_title }}{% if post.series_part %} · {{ post.series_part }}{% endif %}</p>
+                    {% endif %}
                     <h3 class="post-title">
                         <a href="{{ url_for('blog_post', slug=post.slug) }}">{{ post.title }}</a>
                     </h3>
@@ -118,6 +121,9 @@
                         </div>
                     </div>
                     
+                    {% if post.series_title %}
+                    <p class="blog-card-series">{{ post.series_title }}{% if post.series_part %} · {{ post.series_part }}{% endif %}</p>
+                    {% endif %}
                     <h3 class="post-title">
                         <a href="{{ url_for('blog_post', slug=post.slug) }}">{{ post.title }}</a>
                     </h3>

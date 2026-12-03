@@ -24,7 +24,9 @@ BLOG_POSTS_DATA = [
     {
         'id': 'other-80-percent-1-roadmap-is-a-pipeline',
         'slug': 'other-80-percent-1-roadmap-is-a-pipeline',
-        'title': 'The Other 80% · 1 — The Roadmap Is a Model; the Work Is a Pipeline',
+        'title': 'The Roadmap Is a Model; the Work Is a Pipeline',
+        'series_title': 'The Other 80%',
+        'series_part': 'Part 1',
         'excerpt': 'AI roadmaps start with model picks and demos. Most calendar time still goes to ingestion, labels, lineage, and replay — the data plane that has to stay true before a token is generated.',
         'category': 'Artificial Intelligence',
         'tags': ['mlops', 'data engineering', 'machine learning', 'llm', 'data science', 'pipelines', 'staff engineer'],

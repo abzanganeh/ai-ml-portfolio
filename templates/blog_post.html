@@ -28,6 +28,15 @@
             <a href="{{ url_for('blog_category', category=post.category) }}" class="post-category-link">
                 {{ post.category }}
             </a>
+
+            {% if post.series_title %}
+            <div class="blog-series-header">
+                <p class="blog-series-name">{{ post.series_title }}</p>
+                {% if post.series_part %}
+                <p class="blog-series-part">{{ post.series_part }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
             
             <h1>{{ post.title }}</h1>
             
