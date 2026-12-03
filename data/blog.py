@@ -22,6 +22,19 @@ def get_blog_categories(posts):
 
 BLOG_POSTS_DATA = [
     {
+        'id': 'other-80-percent-1-roadmap-is-a-pipeline',
+        'slug': 'other-80-percent-1-roadmap-is-a-pipeline',
+        'title': 'The Other 80% · 1 — The Roadmap Is a Model; the Work Is a Pipeline',
+        'excerpt': 'AI roadmaps start with model picks and demos. Most calendar time still goes to ingestion, labels, lineage, and replay — the data plane that has to stay true before a token is generated.',
+        'category': 'Artificial Intelligence',
+        'tags': ['mlops', 'data engineering', 'machine learning', 'llm', 'data science', 'pipelines', 'staff engineer'],
+        'featured': False,
+        'content_file': 'other-80-percent-1-roadmap-is-a-pipeline.html',
+        'image_url': '/static/images/blog/other-80-percent-1-roadmap-is-a-pipeline.png',
+        'read_time': 8,
+        'created_at': datetime(2026, 12, 3)
+    },
+    {
         'id': 'migration-without-lying-to-the-user',
         'slug': 'migration-without-lying-to-the-user',
         'title': 'Schema Changes and Cutovers When the Booking Is Still Pending',

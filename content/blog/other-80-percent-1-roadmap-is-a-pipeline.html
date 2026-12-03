@@ -1,0 +1,99 @@
+<div class="blog-post-content">
+
+    <p><strong>The Other 80% &middot; 1</strong></p>
+
+    <p><strong>The Roadmap Is a Model; the Work Is a Pipeline</strong></p>
+
+    <p>Most AI roadmaps I see open with a model shortlist. GPT versus Claude versus open weights. Context length. Fine-tune or RAG. Someone builds a demo on a cleaned CSV. Leadership greenlights a pilot. Six months later the team is still fixing joins, arguing about label definitions, and replaying last quarter&rsquo;s export because nobody can reproduce the numbers in the slide deck.</p>
+
+    <p>The model was never the hard part. The hard part is everything that has to stay true before a token gets generated: where the rows come from, how they are versioned, who owns the definition of a training example, and what happens when upstream rewrites history. Surveys and experience reports often put data collection, labeling, and pipeline work at well over half of calendar time on ML programs. Whether you land on sixty percent or eighty depends on who is counting and whether they include labeling and cleaning. The direction is consistent: most weeks burn on the data plane, not the forward pass.</p>
+
+    <p>This is the first post in a series called <em>The Other 80%</em>. Not another vendor shootout. The layer under the demo: ingestion, transforms, lineage, eval sets, and the scheduling and cost choices that decide whether any of it runs twice the same way.</p>
+
+    <h2>What the roadmap optimizes</h2>
+
+    <p>A typical plan has three phases: pick a model, integrate with the product, scale. What is missing is a fourth phase that never gets a slide: make the data reproducible. Without it, integration means gluing an API to a table that changes meaning every sprint.</p>
+
+    <p>Teams feel productive early because notebooks hide boundaries. You read a parquet file, drop nulls, train a baseline, plot a metric. In production the same logic touches IAM roles, SLA-bound batch jobs, PII retention rules, and a finance team that wants to know why last month&rsquo;s cloud bill doubled. The notebook is not wrong. It is incomplete in a way that only shows up after the first real customer.</p>
+
+    <p>I have watched strong engineers spend weeks on hyperparameters while a join against a slowly changing dimension duplicated rows. The metric moved. The model looked smarter. Shipping would have been dishonest until someone audited keys.</p>
+
+    <h2>Pipeline work is product work</h2>
+
+    <p>Treat the pipeline like a service with users: data scientists, labelers, analysts, compliance, and future you during an incident. Those users need contracts.</p>
+
+    <ul>
+        <li>A canonical row: what uniquely identifies an example and what fields are allowed to change.</li>
+        <li>Lineage: which upstream snapshot produced this run, including code hash and config.</li>
+        <li>Freshness: how stale a feature may be for each use case, including agents that call tools in a loop.</li>
+        <li>Access: who may read which slice without copying sensitive exports to laptops.</li>
+    </ul>
+
+    <p>None of that requires a new framework name on a slide. It requires the same discipline backend teams apply to APIs: explicit schemas, version bumps, and rollback plans that do more than restore a snapshot and hope.</p>
+
+    <h2>Cost and bottlenecks</h2>
+
+    <p>GPU hours get attention. In many shops, data movement and storage show up earlier on the invoice. Repeated full-table scans to rebuild features, shipping the same bytes from warehouse to notebook cluster to training environment, and storing a dozen unlabeled copies of a dataset because nobody agreed on a gold path all cost money before inference does.</p>
+
+    <p>Cost conversations get honest when you tag spend by stage: ingest, label, featurize, train, evaluate, serve. Teams that only tag train and serve wonder why the pilot cannot scale. Teams that tag movement and storage often find a cheaper win than a bigger model.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Stage</th>
+                <th scope="col">What usually breaks</th>
+                <th scope="col">Usual shortcut</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Ingest</td>
+                <td>Silent schema drift from sources you do not own</td>
+                <td>Manual CSV imports</td>
+            </tr>
+            <tr>
+                <td>Label / QA</td>
+                <td>Instructions that mean different things per vendor</td>
+                <td>Accuracy on a one-off hundred-row set</td>
+            </tr>
+            <tr>
+                <td>Features</td>
+                <td>Time travel: training sees future information</td>
+                <td>Shuffle split on rows</td>
+            </tr>
+            <tr>
+                <td>Eval</td>
+                <td>Benchmark that does not match production traffic</td>
+                <td>Leaderboard score from a tweet</td>
+            </tr>
+            <tr>
+                <td>Serve</td>
+                <td>Training-serving skew on imputation and enums</td>
+                <td>Retrain on whatever is live this week</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Agents change the shape, not the math</h2>
+
+    <p>Tool-calling agents added another consumer on top of the same tables. They request smaller slices more often. They retry when latency wobbles. They compound errors when a feature store row is a day stale but the prompt sounds current.</p>
+
+    <p>If your agent roadmap starts with tool schemas, spend real time on how tools get fresh, authorized data. An agent with a careful system prompt and a leaky feature pipeline is still a liability. The failure mode looks like confident wrong answers, not a 500 from the model host.</p>
+
+    <h2>What to fund in the next quarter</h2>
+
+    <p>If you only have bandwidth for a few bets, these tend to outlast another benchmark run:</p>
+
+    <ol>
+        <li>One canonical training example definition, written down and testable, for your highest-risk use case.</li>
+        <li>Replay: rebuild last month&rsquo;s dataset from stored inputs, not from memory.</li>
+        <li>An eval set owned by someone who will defend it in a design review, with leakage checks and documented exclusions.</li>
+        <li>Freshness and access metrics next to model latency on the dashboard you already open during incidents.</li>
+    </ol>
+
+    <p>Pick the model after that. You will still argue about vendors. The argument goes faster when the examples you test on mean the same thing two weeks later.</p>
+
+    <p>Next in <em>The Other 80%</em>: eval data as production code — splits, time travel, and why a private benchmark is useless if the team does not believe how it was built.</p>
+
+    <p><em>#MLOps #DataEngineering #MachineLearning</em></p>
+</div>
