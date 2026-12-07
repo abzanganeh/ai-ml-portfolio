@@ -32,7 +32,7 @@ BLOG_POSTS_DATA = [
         'tags': ['mlops', 'data engineering', 'machine learning', 'llm', 'data science', 'pipelines', 'staff engineer'],
         'featured': False,
         'content_file': 'other-80-percent-1-roadmap-is-a-pipeline.html',
-        'image_url': '/static/images/blog/other-80-percent-1-roadmap-is-a-pipeline.png',
+        'image_url': '/static/images/blog/isometric-ai-data-pipeline-ecosystem.png',
         'read_time': 8,
         'created_at': datetime(2026, 12, 3)
     },
